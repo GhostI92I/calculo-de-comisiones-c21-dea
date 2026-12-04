@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Comisiones - Century 21 Idea</title>
+  <!-- Google Fonts: Barlow y Barlow Semi Condensed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- OVERLAY DE INICIO DE SESIÓN -->
+  <div id="loginOverlay" class="login-overlay no-print">
+    <div class="login-card">
+      <div class="login-header">
+        <img src="logo.png" alt="Century 21 Idea" class="login-logo" onerror="this.src='https://raw.githubusercontent.com/jorgemendozap/c21logo/main/logo.png';">
+        <h2>Control de Cierres</h2>
+        <p class="login-subtitle">Century 21 Idea — Acceso Autorizado</p>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <div id="loginError" class="login-error-msg" style="display: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="error-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          <span>Usuario o contraseña incorrectos</span>
+        </div>
+        <div class="form-group">
+          <label for="loginUser">Usuario</label>
+          <div class="input-with-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="field-icon"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <input type="text" id="loginUser" placeholder="Usuario" required autofocus>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Contraseña</label>
+          <div class="input-with-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="field-icon"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            <input type="password" id="loginPass" placeholder="Contraseña" required>
+            <button type="button" id="togglePasswordBtn" class="toggle-password-btn" title="Mostrar/Ocultar contraseña">
+              <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block" style="width: 100%; margin-top: 16px;">
+          Ingresar al Sistema
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HEADER ADHESIVO (STICKY HEADER) -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-title-group">
+        <img src="logo.png" alt="Century 21 Idea Logo" class="brand-logo" onerror="this.src='https://raw.githubusercontent.com/jorgemendozap/c21logo/main/logo.png';">
+        <div class="header-title">
+          <h1>Calculadora de Comisiones</h1>
+          <p class="subtitle">Century 21 Idea — Control de Cierres e Intermediaciones</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <button type="button" class="btn btn-primary" id="btnCalculateHeader">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-2v2h2v2h-2v2h-2v-2H9v-2h2V9H9V7h2V5h2v2h2v2z"/></svg>
+          Calcular
+        </button>
+        <button type="button" class="btn btn-gold" id="btnPrintHeader">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+          Imprimir PDF
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnLogout" title="Cerrar sesión">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container no-print">
+    <!-- BARRA DISCRETA DE GESTIÓN DE EXPEDIENTES -->
+    <section class="card expediente-toolbar" aria-label="Gestión de Expedientes">
+      <div class="expediente-toolbar-top">
+        <div class="expediente-status-group">
+          <span class="expediente-label">Expediente activo:</span>
+          <strong id="activeExpName" class="expediente-active-name">Nuevo expediente (sin guardar)</strong>
+          <span id="expSaveStatus" class="exp-status-badge saved">Listo</span>
+        </div>
+        <div class="expediente-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnExpNew" title="Nuevo expediente">Nuevo</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnExpSave" title="Guardar expediente">Guardar</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnExpUpdate" title="Actualizar expediente activo" disabled>Actualizar</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnExpSaveAs" title="Guardar como nuevo expediente">Guardar como</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnExpOpen" title="Abrir expediente guardado">Abrir (<span id="expSavedCount">0</span>)</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-danger-outline" id="btnExpDelete" title="Eliminar expediente activo" disabled>Eliminar</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnExpExport" title="Exportar expediente a JSON">Exportar</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnExpImport" title="Importar expediente desde JSON">Importar</button>
+          <input type="file" id="expFileInput" accept=".json,application/json" style="display: none;">
+        </div>
+      </div>
+      <p class="expediente-privacy-note">
+        Nota de confidencialidad: Los archivos exportados (.json) pueden contener información financiera y datos personales; compártelos únicamente con personas autorizadas.
+      </p>
+    </section>
+
+    <!-- SECCIÓN 1: DATOS DE LA OPERACIÓN -->
+    <section class="card op-data-card">
+      <div class="card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM12 11h-4v2h4zm0-4h-4v2h4zm0 8h-4v2h4zm5-8H14v2h3zm0 4H14v2h3zm0 4H14v2h3z"/></svg>
+        <h2>1. Datos de la Operación</h2>
+      </div>
+      <div class="card-body">
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="propertyName">Nombre de la Propiedad / Expediente</label>
+            <input type="text" id="propertyName" placeholder="Ej. Casa en Lomas de Angelópolis">
+          </div>
+          <div class="form-group">
+            <label for="closingPrice">Precio de Cierre ($)</label>
+            <input type="number" id="closingPrice" min="0" step="0.01" placeholder="Ej. 2500000">
+          </div>
+          <div class="form-group">
+            <label for="pactCommission">Comisión Pactada (%)</label>
+            <input type="number" id="pactCommission" min="0" max="100" step="0.1" value="5.0">
+          </div>
+          <div class="form-group">
+            <label for="plusIva">¿+ IVA? (En la Comisión)</label>
+            <select id="plusIva">
+              <option value="Sí" selected>Sí (IVA se suma al total)</option>
+              <option value="No">No (IVA está incluido en la comisión)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ivaRate">Tasa de IVA (%)</label>
+            <input type="number" id="ivaRate" min="0" max="100" step="0.1" value="16.0">
+          </div>
+          <div class="form-group">
+            <label for="closingDate">Fecha de Cierre</label>
+            <input type="date" id="closingDate">
+          </div>
+        </div>
+        
+        <!-- Campo adicional: Concepto de Factura -->
+        <div class="form-group" style="margin-top: 16px;">
+          <label for="invoiceConcept">Concepto a poner en Factura</label>
+          <input type="text" id="invoiceConcept" placeholder="Asesoría Inmobiliaria con respecto del inmueble..." value="Asesoría Inmobiliaria con respecto del inmueble">
+        </div>
+      </div>
+      
+      <!-- Resumen Financiero Rápido -->
+      <div class="financial-summary-bar">
+        <div class="summary-item">
+          <span class="label">Comisión Bruta (sin IVA)</span>
+          <span class="value" id="sumComisionBruta">$0.00</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">IVA de la Comisión</span>
+          <span class="value" id="sumIvaComision">$0.00</span>
+        </div>
+        <div class="summary-item highlight">
+          <span class="label">Comisión Total Cobrada</span>
+          <span class="value" id="sumComisionTotal">$0.00</span>
+        </div>
+        <div class="summary-item accent">
+          <span class="label">Base Repartible (Neto Oficina)</span>
+          <span class="value" id="sumBaseRepartible">$0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: ASESORES INVOLUCRADOS -->
+    <section class="card advisors-card">
+      <div class="card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <h2>2. Asesores Involucrados</h2>
+      </div>
+      <div class="card-body grid-3-advisors">
+        <!-- Lado Exclusivador -->
+        <div class="advisor-col exclusivador-col">
+          <h3>Lado Exclusivador (Captador)</h3>
+          <div class="form-group">
+            <label for="adv1Name">Nombre del Asesor</label>
+            <input type="text" id="adv1Name" placeholder="Nombre Asesor Exclusivador">
+          </div>
+          <div class="form-group">
+            <label for="adv1Type">Tipo de Asesor</label>
+            <select id="adv1Type">
+              <option value="-- Seleccione un valor --">-- Seleccione un valor --</option>
+              <option value="Asesor Exclusivador" selected>Asesor Exclusivador (Interno)</option>
+              <option value="Asesor Cerrador">Asesor Cerrador (Interno)</option>
+              <option value="Asesor Exc y Cerr">Asesor Exc y Cerr (Interno)</option>
+              <option value="Asesor Externo">Asesor Externo (Compartido)</option>
+              <option value="Oficina C21">Oficina C21 (Sin asesor físico)</option>
+              <option value="Oficina Externa">Oficina Externa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adv1Regime">Régimen Fiscal</label>
+            <select id="adv1Regime">
+              <option value="-- Seleccione un valor --">-- Seleccione un valor --</option>
+              <option value="Persona Física con Actividad Empresarial" selected>Persona Física con Actv. Empresarial</option>
+              <option value="Régimen Simplificado de Confianza">Régimen Simplificado de Confianza (RESICO)</option>
+              <option value="Persona Moral">Persona Moral</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lado Cerrador -->
+        <div class="advisor-col cerrador-col">
+          <h3>Lado Cerrador (Colocador)</h3>
+          <div class="form-group">
+            <label for="adv2Name">Nombre del Asesor</label>
+            <input type="text" id="adv2Name" placeholder="Nombre Asesor Cerrador">
+          </div>
+          <div class="form-group">
+            <label for="adv2Type">Tipo de Asesor</label>
+            <select id="adv2Type">
+              <option value="-- Seleccione un valor --">-- Seleccione un valor --</option>
+              <option value="Asesor Exclusivador">Asesor Exclusivador (Interno)</option>
+              <option value="Asesor Cerrador" selected>Asesor Cerrador (Interno)</option>
+              <option value="Asesor Exc y Cerr">Asesor Exc y Cerr (Interno)</option>
+              <option value="Asesor Externo">Asesor Externo (Compartido)</option>
+              <option value="Oficina C21">Oficina C21 (Sin asesor físico)</option>
+              <option value="Oficina Externa">Oficina Externa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adv2Regime">Régimen Fiscal</label>
+            <select id="adv2Regime">
+              <option value="-- Seleccione un valor --">-- Seleccione un valor --</option>
+              <option value="Persona Física con Actividad Empresarial" selected>Persona Física con Actv. Empresarial</option>
+              <option value="Régimen Simplificado de Confianza">Régimen Simplificado de Confianza (RESICO)</option>
+              <option value="Persona Moral">Persona Moral</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tercer Asesor / Intermediario Extra -->
+        <div class="advisor-col extra-col">
+          <h3>Tercer Asesor / Intermediario Extra</h3>
+          <div class="form-group">
+            <label for="adv3Name">Nombre de la Persona / Oficina</label>
+            <input type="text" id="adv3Name" placeholder="Nombre Tercer Involucrado">
+          </div>
+          <div class="form-group">
+            <label for="adv3Type">Tipo de Asesor / Rol</label>
+            <select id="adv3Type">
+              <option value="-- Seleccione un valor --" selected>-- Seleccione un valor --</option>
+              <option value="Asesor Exclusivador">Asesor Exclusivador (Interno)</option>
+              <option value="Asesor Cerrador">Asesor Cerrador (Interno)</option>
+              <option value="Asesor Exc y Cerr">Asesor Exc y Cerr (Interno)</option>
+              <option value="Asesor Externo">Asesor Externo (Compartido)</option>
+              <option value="Oficina C21">Oficina C21 (Sin asesor físico)</option>
+              <option value="Oficina Externa">Oficina Externa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adv3Regime">Régimen Fiscal</label>
+            <select id="adv3Regime">
+              <option value="-- Seleccione un valor --" selected>-- Seleccione un valor --</option>
+              <option value="Persona Física con Actividad Empresarial">Persona Física con Actv. Empresarial</option>
+              <option value="Régimen Simplificado de Confianza">Régimen Simplificado de Confianza (RESICO)</option>
+              <option value="Persona Moral">Persona Moral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adv3Pct">Porcentaje de Comisión (%)</label>
+            <input type="number" id="adv3Pct" min="0" max="100" step="0.01" value="0.00" placeholder="Ej. 5.0">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TAREAS Y PORCENTAJES POR LADO -->
+    <section class="card tasks-card">
+      <div class="card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <h2>3. Tareas y Porcentajes de Participación</h2>
+      </div>
+
+      <!-- Tabs de Navegación de Lado -->
+      <div class="tabs-header">
+        <button type="button" class="tab-btn active" data-target="tab-exclusivador">Lado Exclusivador (Listing)</button>
+        <button type="button" class="tab-btn" data-target="tab-cerrador">Lado Cerrador (Buying)</button>
+      </div>
+
+      <div class="tabs-content">
+        <!-- CONTENIDO LADO EXCLUSIVADOR -->
+        <div class="tab-pane active" id="tab-exclusivador">
+          <!-- Botones de Selección Masiva -->
+          <div class="bulk-actions-bar">
+            <button type="button" class="btn btn-secondary btn-sm select-all-btn" data-side="exclusivador">Seleccionar Todo</button>
+            <button type="button" class="btn btn-secondary btn-sm deselect-all-btn" data-side="exclusivador">Deseccionar Todo</button>
+          </div>
+          
+          <div class="pane-grid">
+            <div class="table-container">
+              <table class="tasks-table" id="tableExclusivador">
+                <thead>
+                  <tr>
+                    <th>Realizada</th>
+                    <th>Tarea (Exclusiva)</th>
+                    <th class="narrow">Valor Base</th>
+                    <th class="narrow">Asesor %</th>
+                    <th class="narrow">Oficina %</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyExclusivador">
+                  <!-- JS will generate rows here dynamically -->
+                </tbody>
+                <tfoot>
+                  <tr class="tfoot-totals-row">
+                    <td colspan="2"><strong>Porcentajes Sumados de Tareas</strong></td>
+                    <td class="narrow text-center" id="baseTotalExc">25.0%</td>
+                    <td class="narrow text-center highlighted-cell" id="advTotalExc">0.00%</td>
+                    <td class="narrow text-center highlighted-cell" id="officeTotalExc">0.00%</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            
+            <div class="instructions-panel">
+              <div class="extra-adjustment-card">
+                <h4>Ajuste Especial / Concepto Extra (Exclusivador)</h4>
+                <p class="help-text">Agrega un bono o deducción de porcentaje directo para este asesor.</p>
+                <div class="form-group">
+                  <label for="adv1ExtraConcept">Concepto Extra</label>
+                  <input type="text" id="adv1ExtraConcept" placeholder="Ej. Bono de exclusividad rápida">
+                </div>
+                <div class="form-group">
+                  <label for="adv1ExtraPct">Porcentaje Extra (%)</label>
+                  <input type="number" id="adv1ExtraPct" step="0.01" value="0.0" placeholder="Ej. 2.5">
+                </div>
+              </div>
+
+              <div class="total-override-card">
+                <h4>Modificación Manual de Porcentaje Final</h4>
+                <p class="help-text">El porcentaje final se calcula sumando las tareas y el porcentaje extra. Si necesitas fijar un porcentaje diferente, escríbelo aquí:</p>
+                <div class="form-group">
+                  <label for="advTotalExcInput">Porcentaje Asesor Exclusivador Final (%)</label>
+                  <input type="number" id="advTotalExcInput" class="highlighted-input" step="0.01" value="0.00">
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-secondary btn-sm reset-side" data-side="exclusivador">Restablecer Lado Exclusivador</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENIDO LADO CERRADOR -->
+        <div class="tab-pane" id="tab-cerrador">
+          <!-- Botones de Selección Masiva -->
+          <div class="bulk-actions-bar">
+            <button type="button" class="btn btn-secondary btn-sm select-all-btn" data-side="cerrador">Seleccionar Todo</button>
+            <button type="button" class="btn btn-secondary btn-sm deselect-all-btn" data-side="cerrador">Deseccionar Todo</button>
+          </div>
+          
+          <div class="pane-grid">
+            <div class="table-container">
+              <table class="tasks-table" id="tableCerrador">
+                <thead>
+                  <tr>
+                    <th>Realizada</th>
+                    <th>Tarea (Cierre)</th>
+                    <th class="narrow">Valor Base</th>
+                    <th class="narrow">Asesor %</th>
+                    <th class="narrow">Oficina %</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyCerrador">
+                  <!-- JS will generate rows here dynamically -->
+                </tbody>
+                <tfoot>
+                  <tr class="tfoot-totals-row">
+                    <td colspan="2"><strong>Porcentajes Sumados de Tareas</strong></td>
+                    <td class="narrow text-center" id="baseTotalCer">15.0%</td>
+                    <td class="narrow text-center highlighted-cell" id="advTotalCer">0.00%</td>
+                    <td class="narrow text-center highlighted-cell" id="officeTotalCer">0.00%</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            
+            <div class="instructions-panel">
+              <div class="extra-adjustment-card">
+                <h4>Ajuste Especial / Concepto Extra (Cerrador)</h4>
+                <p class="help-text">Agrega un bono o deducción de porcentaje directo para este asesor.</p>
+                <div class="form-group">
+                  <label for="adv2ExtraConcept">Concepto Extra</label>
+                  <input type="text" id="adv2ExtraConcept" placeholder="Ej. Bono por cierre rápido">
+                </div>
+                <div class="form-group">
+                  <label for="adv2ExtraPct">Porcentaje Extra (%)</label>
+                  <input type="number" id="adv2ExtraPct" step="0.01" value="0.0" placeholder="Ej. 1.0">
+                </div>
+              </div>
+
+              <div class="total-override-card">
+                <h4>Modificación Manual de Porcentaje Final</h4>
+                <p class="help-text">El porcentaje final se calcula sumando las tareas y el porcentaje extra. Si necesitas fijar un porcentaje diferente, escríbelo aquí:</p>
+                <div class="form-group">
+                  <label for="advTotalCerInput">Porcentaje Asesor Cerrador Final (%)</label>
+                  <input type="number" id="advTotalCerInput" class="highlighted-input" step="0.01" value="0.00">
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-secondary btn-sm reset-side" data-side="cerrador">Restablecer Lado Cerrador</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: PANEL DE CONTROL DE RESULTADOS -->
+    <div class="action-bar no-print">
+      <button type="button" class="btn btn-primary btn-lg" id="btnCalculate">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-2v2h2v2h-2v2h-2v-2H9v-2h2V9H9V7h2V5h2v2h2v2z"/></svg>
+        Calcular Comisiones
+      </button>
+      <button type="button" class="btn btn-gold btn-lg" id="btnPrint">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+        Imprimir Reportes (PDF)
+      </button>
+      <button type="button" class="btn btn-secondary btn-lg" id="btnResetAll">Limpiar Todo</button>
+    </div>
+  </main>
+
+  <!-- SECCIÓN 5: REPORTES PARA IMPRESIÓN Y VISTA DE PANTALLA -->
+  <section class="results-wrapper">
+    <div class="app-container no-print">
+      <div class="results-heading">
+        <h2>Liquidación y Resultados</h2>
+        <p>A continuación se muestran los reportes de liquidación calculados para la oficina y los asesores.</p>
+      </div>
+    </div>
+
+    <!-- CONTENEDOR DE REPORTES DE LIQUIDACIÓN -->
+    <div class="reports-container" id="reportsContainer">
+      <div class="app-container no-print">
+        <div class="empty-state-card">
+          <p>Introduce los datos de la operación y asesores arriba, luego haz clic en "Calcular Comisiones" para visualizar los reportes detallados para la Oficina y los Asesores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-footer no-print">
+    <p>© 2026 Century 21 Idea. Todos los derechos reservados. Sistema Interno de Cálculo de Honorarios e Intermediaciones.</p>
+  </footer>
+
+  <!-- MODAL: ABRIR / ADMINISTRAR EXPEDIENTES -->
+  <div id="expedientesModal" class="exp-modal-overlay no-print hidden" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div class="exp-modal-card">
+      <div class="exp-modal-header">
+        <h3 id="expModalTitle">Expedientes Guardados</h3>
+        <button type="button" class="exp-modal-close" id="btnCloseExpModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="exp-modal-body">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <input type="text" id="expSearchInput" placeholder="Buscar por nombre o dirección...">
+        </div>
+        <div id="expListContainer" class="exp-list-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFLICTO DE IDENTIFICADOR AL IMPORTAR -->
+  <div id="importConflictModal" class="exp-modal-overlay no-print hidden" role="dialog" aria-modal="true" aria-labelledby="importConflictTitle">
+    <div class="exp-modal-card exp-modal-sm">
+      <div class="exp-modal-header">
+        <h3 id="importConflictTitle">Expediente Duplicado</h3>
+        <button type="button" class="exp-modal-close" id="btnCloseConflictModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="exp-modal-body">
+        <p id="importConflictMsg" style="margin-bottom: 16px; font-size: 14px;"></p>
+        <div class="exp-modal-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnConflictUpdate">Actualizar existente</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnConflictNew">Importar como nuevo</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnConflictCancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
